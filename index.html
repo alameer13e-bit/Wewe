@@ -2,153 +2,260 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إحصائيات الفيديو</title>
+<title>MD Feud</title>
+<meta name="claude:search" content="لعبة أسئلة عربية شبيهة بفاميلي فيود. يظهر سؤال مثل أشهر 6 أشياء، واللاعب يكتب إجاباته ويكشف الإجابات المخفية قبل ست أخطاء. فيها عدة أسئلة ونقاط.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800&display=swap">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--tx:#1a1d21;--mut:#6b7280;--ac:#2563eb;--bd:#e5e7eb}
-@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1b2026;--tx:#eceff3;--mut:#9aa4b2;--ac:#60a5fa;--bd:#2c343d}}
+:root{--bg:#fdf6d8;--card:#fffbe8;--brown:#7a3515;--orange:#e8582a;--text:#2a1a10;--muted:#c9b98f;--line:#3a1c0c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1e140d;--card:#2c1d12;--brown:#b0501f;--orange:#e8582a;--text:#fbeed2;--muted:#7d6a50;--line:#0d0704}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:16px}
-.w{max-width:640px;margin:0 auto}
-h1{font-size:1.4rem;margin:8px 0 16px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
-label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:6px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:1rem;direction:ltr;text-align:left}
-button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
-button:disabled{opacity:.6}
-.row{margin-bottom:12px}
-.thumb{width:100%;border-radius:10px;margin-bottom:12px}
-.t{font-weight:700;font-size:1.05rem;margin-bottom:4px}
-.m{color:var(--mut);font-size:.9rem;margin-bottom:12px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.s{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
-.s b{display:block;font-size:1.25rem}
-.s span{font-size:.8rem;color:var(--mut)}
-.err{color:#dc2626}
-.note{font-size:.85rem;color:var(--mut);line-height:1.6}
-details summary{cursor:pointer;color:var(--ac);font-size:.9rem}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tajawal,Tahoma,Arial,sans-serif;min-height:100vh;padding:16px;text-align:center}
+.top{display:flex;justify-content:space-between;font-weight:800;color:var(--brown);max-width:720px;margin:0 auto}
+h1{font-size:24px;margin:18px auto 14px;max-width:720px}
+.row{display:flex;gap:10px;max-width:720px;margin:0 auto 14px}
+input{flex:1;min-width:0;font:inherit;font-size:20px;font-weight:800;text-align:center;padding:12px;border:2px solid var(--line);border-radius:30px;background:var(--card);color:var(--text);box-shadow:0 4px 0 var(--line)}
+button{font:inherit;font-weight:800;border:2px solid var(--line);background:var(--orange);color:#fff;border-radius:30px;padding:10px 22px;box-shadow:0 4px 0 var(--line);cursor:pointer}
+button.alt{background:var(--card);color:var(--text)}
+.grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-template-columns:1fr 1fr;gap:10px;max-width:720px;margin:0 auto}
+.a{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:54px;border:2px solid var(--line);border-radius:30px;background:var(--card);box-shadow:0 4px 0 var(--line);font-weight:800;font-size:18px;transition:background .3s}
+.a .n{width:34px;height:34px;flex:none;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center}
+.a .t{flex:1;text-align:start;color:var(--muted);letter-spacing:2px}
+.a .p{font-size:14px;opacity:.9}
+.a.on{background:var(--brown);color:#fff}
+.a.on .t{color:#fff;letter-spacing:0}
+.a.miss{background:#9b8a6a;color:#fff}
+.xs{display:flex;justify-content:center;gap:10px;margin:18px 0}
+.x{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:800}
+.x.on{background:#c62828;color:#fff}
+#msg{min-height:26px;font-weight:800;color:var(--brown)}
+.bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.shake{animation:s .3s}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:720px;margin:20px auto}.menu button{padding:22px 10px;font-size:20px}.menu small{display:block;font-size:13px;opacity:.85;font-weight:500}
+@keyframes s{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#qrbox{display:flex;align-items:center;gap:14px;justify-content:center;background:var(--card);border:2px solid var(--line);border-radius:18px;max-width:720px;margin:14px auto;padding:10px;font-weight:800}
+#qrbox canvas{background:#fff;border-radius:8px;width:170px;height:170px;flex:none}
+#lb{max-width:720px;margin:10px auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#lb span{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:4px 12px;font-weight:800}
 </style>
 </head>
 <body>
-<div class="w">
-<h1>📊 إحصائيات الفيديو</h1>
-
-<div class="card">
-<div class="row">
-<label>رابط الفيديو (يوتيوب / تيك توك / إنستقرام)</label>
-<input id="url" placeholder="https://..." inputmode="url">
-</div>
-<details>
-<summary>مفتاح يوتيوب API (مطلوب ليوتيوب فقط)</summary>
-<div class="row" style="margin-top:10px">
-<input id="key" placeholder="AIza...">
-<p class="note">يُحفظ في متصفحك فقط. تجيبه مجاناً من Google Cloud Console ← فعّل YouTube Data API v3 ← Credentials ← API key.</p>
-</div>
-</details>
-<details style="margin-top:8px">
-<summary>رابط السيرفر (لتيك توك وإنستقرام)</summary>
-<div class="row" style="margin-top:10px">
-<input id="srv" placeholder="https://your-server.onrender.com">
-<p class="note">السيرفر هو ملف server.py. يشتغل لتيك توك وإنستقرام وغيرها، ويشتغل ليوتيوب بدون مفتاح.</p>
-</div>
-</details>
-<button id="go">جلب الإحصائيات</button>
-</div>
-
-<div id="out"></div>
-</div>
-
+<div class="top"><span id="prog"></span><span>MD Feud</span><span>النقاط: <b id="score">0</b></span></div>
+<div id="menu"></div><div id="game"><h1 id="q"></h1>
+<form class="row" id="f" autocomplete="off"><input id="in" placeholder="اكتب إجابتك" enterkeyhint="send"><button>SEND</button></form>
+<div class="grid" id="g"></div>
+<div class="xs" id="xs"></div>
+<div id="msg"></div>
+<div class="bar"><button class="alt" id="show">اكشف الإجابات</button><button id="next">السؤال التالي</button><button class="alt" id="home">الفئات</button></div></div>
 <script>
-const $=id=>document.getElementById(id);
-const nf=n=>Number(n).toLocaleString('ar-EG');
-try{$('key').value=localStorage.getItem('ytkey')||'';$('srv').value=localStorage.getItem('srv')||''}catch(e){}
-
-function dur(iso){
-  const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso||'');
-  if(!m)return '-';
-  const h=+m[1]||0,mi=+m[2]||0,s=+m[3]||0;
-  return (h?h+':':'')+String(mi).padStart(h?2:1,'0')+':'+String(s).padStart(2,'0');
+var Q=[
+["أشهر 6 كوارث طبيعية",[["زلزال",["زلازل"]],["فيضان",["سيول","طوفان","فيضانات"]],["بركان",["براكين"]],["إعصار",["اعاصير","عاصفه","جاكي"]],["تسونامي",[]],["حرائق الغابات",["حريق","حرائق","حريق غابات"]]]],
+["أشهر 6 فواكه",[["تفاح",["تفاحه"]],["موز",["موزه"]],["برتقال",["برتقاله"]],["عنب",[]],["بطيخ",["بطيخه"]],["فراوله",["فراولة"]]]],
+["أشهر 6 أكلات خليجية",[["كبسة",["كبسه"]],["مجبوس",["مچبوس","مجبوس دجاج"]],["هريس",[]],["مطبق",[]],["جريش",[]],["مندي",[]]]],
+["أشهر 6 أشياء تلقاها بالشنطة المدرسية",[["كتاب",["كتب"]],["دفتر",["دفاتر"]],["قلم",["اقلام"]],["مسطره",["مسطرة"]],["ممحاه",["ممحاة","محايه"]],["اكل",["سندويش","ساندويتش","علبه اكل","وجبه"]]]],
+["أشهر 6 تطبيقات تواصل",[["واتساب",["واتس","وتساب"]],["انستقرام",["انستا"]],["تيك توك",["تيكتوك"]],["سناب شات",["سناب"]],["اكس",["تويتر","x"]],["يوتيوب",["يوتيب"]]]],
+["أشهر 6 حيوانات أليفة",[["قطه",["قطة","قط","بسه","بسة"]],["كلب",["كلاب"]],["ببغاء",["ببغا","درة"]],["ارنب",["ارانب"]],["سمك",["سمكه","سمكة"]],["عصفور",["عصافير","طيور"]]]],
+["أشهر 6 دول سياحية",[["تركيا",["تركية"]],["الامارات",["دبي","ابوظبي"]],["مصر",[]],["ماليزيا",[]],["فرنسا",["باريس"]],["اليابان",[]]]],
+["أشهر 6 أشياء نسويها بالصيف",[["سباحه",["سباحة","نسبح","بحر"]],["سفر",["نسافر","سفره"]],["نوم",["ننام"]],["مطعم",["نطلع","طلعات","كافيه"]],["العاب",["لعب","العاب فيديو","بلايستيشن"]],["كشته",["كشتة","تخييم","مخيم"]]]],
+["أشهر 6 مشروبات",[["شاي",["شاهي","كرك"]],["قهوه",["قهوة","كوفي"]],["عصير",["عصاير"]],["ماء",["مويه","موية","مي"]],["بيبسي",["كولا","مشروب غازي","بيبسي"]],["حليب",["لبن"]]]],
+["أشهر 6 رياضات",[["كره قدم",["كرة قدم","فوتبول","كوره","كورة"]],["كره سله",["كرة سلة","سله","سلة"]],["تنس",[]],["سباحه",["سباحة"]],["كره طايره",["كرة طائرة","طايره","طائرة"]],["جري",["ركض","عدو"]]]],
+["أشهر 6 ألوان",[["احمر",["أحمر"]],["ازرق",["أزرق"]],["اخضر",["أخضر"]],["اصفر",["أصفر"]],["اسود",["أسود"]],["ابيض",["أبيض"]]]],
+["أشهر 6 أشياء بالمطبخ",[["ثلاجه",["ثلاجة","فريزر"]],["فرن",["بوتاجاز","طباخ"]],["ملعقه",["ملعقة","معلقه"]],["صحن",["صحون","طبق"]],["سكين",["سكاكين"]],["قدر",["طنجره","طنجرة","قدور"]]]],
+["أشهر 6 مهن",[["دكتور",["طبيب","دكتوره"]],["معلم",["مدرس","معلمه"]],["مهندس",["مهندسه"]],["طيار",[]],["شرطي",["شرطه","ظابط","ضابط"]],["محامي",["محاميه"]]]],
+["أشهر 6 أماكن بالكويت",[["الافنيوز",["افنيوز"]],["ابراج الكويت",["برج الكويت","الابراج","ابراج"]],["360",["مول 360","ثلاثمائه وستين"]],["المباركيه",["سوق المباركية","مباركيه"]],["المسجد الكبير",["مسجد الكبير"]],["الشاليهات",["شاليه","الخيران","بحر"]]]],
+["أشهر 6 أشياء بالسيارة",[["مقود",["ستيرنق","دركسون","دركسيون"]],["كرسي",["مقعد","كراسي"]],["مكيف",["تكييف","سي"]],["راديو",["مسجل"]],["مراية",["مرايه","مرايا"]],["حزام",["حزام امان","حزام الامان"]]]],
+["أشهر 6 أسباب للتأخير",[["زحمه",["زحمة","ازدحام","ترافيك"]],["نوم",["نمت","سهر"]],["منبه",["المنبه","ما رن المنبه"]],["عطل السياره",["عطل","سيارة","سياره","بنشر"]],["مطر",["المطر","جو"]],["نسيان",["نسيت","نسيت اغراضي"]]]],
+["أشهر 6 أشياء بالجوال",[["كاميرا",["تصوير"]],["تطبيقات",["برامج","تطبيق"]],["شاحن",["شحن"]],["شاشه",["شاشة"]],["بطاريه",["بطارية"]],["سماعه",["سماعة","سماعات"]]]],
+["أشهر 6 خضار",[["طماطم",["بندوره","بندورة"]],["خيار",[]],["بطاطس",["بطاطا"]],["بصل",["بصله"]],["جزر",[]],["باذنجان",["باذنجانه"]]]],
+["أشهر 6 حلويات",[["كيك",["كيكه","كعك"]],["ايس كريم",["آيس كريم","بوظه","ايسكريم"]],["كنافه",["كنافة"]],["بقلاوه",["بقلاوة"]],["شوكولاته",["شوكولاتة","شوكلاته","شوكلت"]],["لقيمات",["لقمة القاضي"]]]],
+["أشهر 6 مدن عربية",[["القاهره",["القاهرة"]],["دبي",[]],["الرياض",[]],["بيروت",[]],["عمان",[]],["مكه",["مكة","مكه المكرمه"]]]],
+["أشهر 6 حيوانات برية",[["اسد",["أسد"]],["نمر",["فهد"]],["فيل",[]],["زرافه",["زرافة"]],["قرد",["قرود"]],["ذئب",["ديب"]]]],
+["أشهر 6 أشياء نسويها بالعيد",[["عيديه",["عيدية","عيدي"]],["ملابس جديده",["ملابس","لبس جديد","ثوب","ثياب"]],["زياره الاهل",["زيارة","زيارات","نزور","اهل"]],["حلويات",["حلوى","حلو"]],["تجمع",["غداء","عزيمه","عزومة","عزيمة"]],["سفر",["نسافر","طلعه"]]]]
+];
+Q.push(
+["أشهر 6 طيور",[["صقر",["صقور"]],["حمام",["حمامه","حمامة"]],["نسر",["نسور"]],["ببغاء",["ببغا"]],["بطريق",["بطريق القطب"]],["طاووس",["طاوس"]]]],
+["أشهر 6 حيوانات بحرية",[["دلفين",["دولفين"]],["حوت",["الحوت"]],["قرش",["سمك القرش","شارك"]],["اخطبوط",["أخطبوط"]],["سلحفاه",["سلحفاة","سلحفاه بحريه"]],["سرطان",["سرطان البحر","قبقب","جمبري","روبيان"]]]],
+["أشهر 6 حيوانات الصحراء",[["جمل",["ابل","إبل","جمال"]],["ثعلب",["ثعالب"]],["عقرب",["عقارب"]],["سحليه",["سحلية","ضب"]],["غزال",["غزلان"]],["افعى",["ثعبان","حيه","حية"]]]],
+["أشهر 6 أشياء بالطبيعة",[["جبل",["جبال"]],["بحر",["محيط"]],["شجره",["شجرة","اشجار"]],["نهر",["انهار","وادي"]],["صحراء",["صحرا","رمل","رمال"]],["غابه",["غابة","غابات"]]]],
+["أشهر 6 كواكب",[["الارض",["أرض"]],["المريخ",["مريخ"]],["زحل",[]],["المشتري",["مشتري"]],["الزهره",["الزهرة","زهره"]],["عطارد",[]]]],
+["أشهر 6 أزهار",[["ورد",["وردة","وردى","جوري"]],["ياسمين",["فل"]],["توليب",["توليبه"]],["عباد الشمس",["دوار الشمس"]],["زنبق",["سوسن"]],["اقحوان",["ديزي","بابونج"]]]],
+["أشهر 6 وجبات سريعة",[["برجر",["همبرجر","برغر"]],["بيتزا",[]],["شاورما",[]],["دجاج مقلي",["فرايد تشكن","كنتاكي","بروستد"]],["بطاطس",["فرنش فرايز","فرايز"]],["هوت دوج",["نقانق","هوت دوغ"]]]],
+["أشهر 6 ألعاب فيديو",[["ماينكرافت",["ماين كرافت"]],["فورتنايت",["فورت نايت"]],["فيفا",["اف سي","ايه فيفا"]],["ببجي",["ببجي موبايل"]],["روبلوكس",["روبلكس"]],["جي تي اي",["قراند","gta"]]]],
+["أشهر 6 أندية كرة قدم",[["ريال مدريد",["ريال"]],["برشلونه",["برشلونة","برشا"]],["الهلال",[]],["النصر",[]],["مانشستر يونايتد",["يونايتد","مان يونايتد"]],["الاهلي",["الأهلي"]]]],
+["أشهر 6 شركات تقنية",[["ابل",["آبل","أبل","apple"]],["سامسونج",["سامسونغ"]],["جوجل",["قوقل","جوغل"]],["مايكروسوفت",["ميكروسوفت"]],["هواوي",[]],["سوني",[]]]],
+["أشهر 6 أشياء بغرفة النوم",[["سرير",["تخت"]],["خزانه",["خزانة","دولاب","كبت"]],["مخده",["مخدة","وساده","وسادة"]],["مراية",["مرايه","مرايا"]],["مكيف",["سي"]],["لحاف",["بطانيه","بطانية","غطا"]]]],
+["أشهر 6 عواصم عالمية",[["باريس",[]],["لندن",[]],["طوكيو",[]],["واشنطن",[]],["موسكو",[]],["برلين",[]]]],
+["أشهر 6 أشياء يخاف منها الناس",[["ظلام",["الظلام","عتمه"]],["ثعبان",["افعى","حيه","حية"]],["ارتفاع",["المرتفعات","اماكن عاليه"]],["صرصور",["صراصير"]],["عقرب",[]],["اختبار",["اختبارات","امتحان","امتحانات"]]]],
+["أشهر 6 مواد دراسية",[["رياضيات",["حساب","رياضه"]],["علوم",["فيزياء","كيمياء","احياء"]],["انجليزي",["انجليزيه","لغه انجليزيه"]],["عربي",["لغه عربيه","عربيه"]],["اسلاميه",["تربيه اسلاميه","دين"]],["تاريخ",["اجتماعيات","جغرافيا"]]]]
+);
+var CATS=[["🐾 حيوانات",[5,20,22,23,24]],["🌿 طبيعة",[0,25,26,27]],["🍽️ أكل وشرب",[1,2,8,17,18,28]],["⚽ رياضة وألعاب",[9,29,30]],["📱 تقنية",[4,16,31]],["🏠 حياتنا اليومية",[3,7,11,12,14,15,21,32]],["🌍 أماكن",[6,13,19,33]],["🎲 منوعات",[10,34,35]]];
+var N=[
+"0|حيوانات المزرعة|بقرة,خروف,دجاجة,حصان,ماعز,حمار","0|حيوانات الغابة|أسد,قرد,فيل,نمر,دب,ثعبان","0|حيوانات سريعة|فهد,حصان,أرنب,غزال,نعامة,كلب","0|حشرات|نملة,نحلة,ذبابة,بعوضة,فراشة,صرصور","0|حيوانات قطبية|دب قطبي,بطريق,فقمة,حوت,ثعلب قطبي,رنة","0|حيوانات تعيش بالماء|سمك,دولفين,حوت,سلحفاة,تمساح,أخطبوط","0|حيوانات ضخمة|فيل,حوت,زرافة,وحيد القرن,فرس النهر,دب","0|حيوانات مفترسة|أسد,نمر,ذئب,فهد,تمساح,دب","0|حيوانات نشرب حليبها|بقرة,ماعز,خروف,ناقة/جمل,جاموسة,حمارة","0|حيوانات تطير|عصفور,نسر,صقر,خفاش,حمامة,بومة","0|زواحف|ثعبان,سحلية,تمساح,سلحفاة,ورل,حرباء","0|حيوانات ذكية|دولفين,قرد,كلب,فيل,غراب,ببغاء",
+"1|ظواهر جوية|مطر,رعد,برق,ثلج,رياح,ضباب","1|أنهار|النيل,الأمازون,دجلة,الفرات,المسيسيبي,الراين","1|جبال|إيفرست,فوجي,الألب,كليمنجارو,الهيمالايا,جبل عرفات","1|محيطات وبحار|المحيط الهادي,الأطلسي,الأحمر,المتوسط,الهندي,الخليج العربي","1|أشجار|نخلة,زيتون,سدر,تين,صنوبر,بلوط","1|أحجار كريمة|ألماس,ياقوت,زمرد,لؤلؤ,عقيق,فيروز","1|مصادر طاقة|بترول,شمس,رياح,غاز,فحم,ماء","1|ظواهر فلكية|كسوف,خسوف,شهب,مذنب,بدر,شفق","1|صحارى|الصحراء الكبرى,الربع الخالي,النفود,جوبي,كالهاري,سيناء","1|أشياء بالسماء|شمس,قمر,نجوم,غيوم,طيارة,قوس قزح","1|معادن|ذهب,فضة,حديد,نحاس,ألمنيوم,بلاتين","1|أشياء تلقاها بالبر|خيمة,نار,جمل,رمل,نخلة,فقع/كمأة",
+"2|أكلات عربية|كبسة,مندي,مقلوبة,كشري,شاورما,منسف","2|مشاوي|كباب,تكة,ريش,شيش طاووق,لحم,دجاج","2|أكلات فطور|بيض,فول,جبنة,خبز,حمص,لبن","2|مكسرات|لوز,فستق,كاجو,جوز,بندق,فول سوداني","2|أنواع خبز|تنور,صمون,توست,خبز عربي,باغيت,رقاق","2|أنواع جبن|شيدر,موزاريلا,فيتا,حلوم,كرافت,بارميزان","2|أنواع مكرونة|سباغيتي,لازانيا,بيني,فوتشيني,كوع,نودلز","2|نكهات آيس كريم|فانيلا,شوكولاتة,فراولة,مانجو,بستاشيو,كراميل","2|بهارات|فلفل,كمون,كركم,هيل,قرفة,زعفران","2|مطاعم وجبات سريعة|ماكدونالدز,كنتاكي,برجر كنج,بيتزا هت,هارديز,صب واي","2|فواكه الصيف|بطيخ,مانجو,شمام,عنب,خوخ,فراولة","2|مشروبات ساخنة|قهوة,شاي,نسكافيه,كاكاو,زنجبيل,لاتيه",
+"3|لاعبين كرة قدم|ميسي,رونالدو,نيمار,مبابي,صلاح,زيدان","3|ألعاب شعبية|شطرنج,بلوت,كيرم,دومينو,طاولة,مونوبولي","3|ألعاب أطفال|غميضة,دمية,ليغو,كرة,نط الحبل,سيارات","3|رياضات مائية|سباحة,غوص,تجديف,تزلج مائي,سيرف,كاياك","3|رياضات قتالية|ملاكمة,كاراتيه,تايكوندو,جودو,مصارعة,كونغ فو","3|بطولات كرة قدم|كأس العالم,دوري أبطال أوروبا,كأس آسيا,الدوري الإنجليزي,الليغا,خليجي","3|أشياء بملعب كرة|كرة,مرمى,حكم,جمهور,شبكة,عشب","3|ألعاب جوال|فري فاير,ببجي,كلاش,كاندي كراش,ليدو,صب واي","3|رياضات أولمبية|سباحة,جري,جمباز,رماية,رفع أثقال,كرة سلة","3|أشياء للسباحة|مايوه,نظارة,منشفة,طوافة,مسبح,كاب","3|أندية سعودية|الهلال,النصر,الاتحاد,الأهلي,الشباب,الاتفاق","3|أندية كويتية|القادسية,الكويت,العربي,كاظمة,السالمية,الجهراء",
+"4|ماركات جوالات|ايفون,سامسونج,هواوي,شاومي,اوبو,نوكيا","4|أشياء بالكمبيوتر|شاشة,كيبورد,ماوس,معالج,رام,هارد","4|مواقع إنترنت|جوجل,يوتيوب,ويكيبيديا,فيسبوك,أمازون,بنج","4|أجهزة كهربائية|ثلاجة,غسالة,تلفزيون,مكيف,مكنسة,ميكرويف","4|منصات مشاهدة|نتفلكس,يوتيوب,شاهد,ديزني,أمازون برايم,تيك توك","4|ماركات سيارات|تويوتا,مرسيدس,بي ام دبليو,نيسان,لكزس,هوندا","4|ماركات ساعات|رولكس,كاسيو,ابل ووتش,اوميغا,سيكو,جي شوك","4|برامج أوفيس|وورد,اكسل,باوربوينت,اوتلوك,اكسس,تيمز","4|أشياء تشحنها|جوال,لابتوب,سماعة,ساعة,باوربانك,تابلت","4|مواقع تسوق|أمازون,نون,علي اكسبرس,شي إن,تمو,ايكيا","4|أجهزة ألعاب|بلايستيشن,اكسبوكس,نينتندو,كمبيوتر,جوال,ايباد","4|ميزات السيارة الحديثة|شاشة,كاميرا,حساس,بلوتوث,ملاحة,فتحة سقف",
+"5|أشياء بالحمام|مرايا,صابون,منشفة,دش,مغسلة,فرشاة اسنان","5|أشياء بالصالة|كنب,تلفزيون,طاولة,سجاد,مكيف,ستارة","5|ملابس الشتاء|جاكيت,كوفية,قفازات,جزمة,بلوزة,قبعة","5|ملابس رجالية|دشداشة,غترة,ثوب,قميص,بنطلون,بشت","5|أشياء بالمدرسة|سبورة,طاولة,معلم,جرس,مقصف,طابور","5|أشياء بالمستشفى|دكتور,ممرضة,سرير,دواء,إبرة,أشعة","5|أشياء بالسوق|ملابس,عطور,ذهب,أحذية,اكل,شنط","5|أشياء بالعرس|عروس,عريس,زفة,كيك,فستان,تصوير","5|أشياء بشنطة السفر|ملابس,جواز,شاحن,فرشاة,عطر,كاميرا","5|أشياء بالمطار|طيارة,جواز,شنطة,تذكرة,بوابة,جمرك","5|أشياء بالبقالة|خبز,حليب,بيض,رز,سكر,زيت","5|أشياء نسويها الصبح|فطور,غسل وجه,تفريش,لبس,قهوة,دوام",
+"6|دول خليجية|السعودية,الإمارات,قطر,البحرين,عمان,الكويت","6|دول عربية|مصر,السعودية,العراق,المغرب,الأردن,لبنان","6|عواصم عربية|القاهرة,الرياض,بغداد,عمان,بيروت,الدوحة","6|مدن سعودية|الرياض,جدة,مكة,المدينة,الدمام,أبها","6|مناطق الكويت|حولي,السالمية,الفروانية,الجهراء,الأحمدي,العاصمة","6|دول أوروبية|فرنسا,ألمانيا,إيطاليا,إسبانيا,بريطانيا,سويسرا","6|معالم عالمية|برج إيفل,الأهرامات,برج خليفة,سور الصين,تمثال الحرية,الكعبة","6|دول آسيوية|الصين,اليابان,الهند,كوريا,تايلند,ماليزيا","6|جزر سياحية|المالديف,بالي,هاواي,سيشل,موريشيوس,كريت","6|أماكن طلعات بالكويت|الأفنيوز,الشاطئ,المارينا,سوق شرق,الكوت,السالمية","6|دول أفريقية|مصر,المغرب,نيجيريا,كينيا,جنوب أفريقيا,السودان","6|أماكن تروحها بالإجازة|سفر,بر,مول,بحر,شاليه,بيت الأهل",
+"7|شخصيات كرتون|سبونج بوب,توم وجيري,ميكي,سيمبا,باتمان,سبايدر مان","7|أفلام|تيتانيك,افاتار,هاري بوتر,سبايدر مان,الأسد الملك,ماتريكس","7|هوايات|قراءة,رسم,سباحة,تصوير,طبخ,ألعاب","7|أشياء تضحك|نكتة,مقلب,فيديو,صديق,كرتون,تعليق","7|أحلام الأطفال لما يكبرون|دكتور,طيار,شرطي,معلم,مهندس,رائد فضاء","7|أشياء بالمسجد|سجاد,مصحف,مكبر,منبر,مكيف,ميضأة","7|أشياء بالبحر|سمك,رمل,موج,قارب,شمس,صدف","7|أشياء لونها أحمر|تفاحة,دم,فراولة,ورد,سيارة اطفاء,طماطم","7|أشياء بالسيرك|مهرج,أسد,بهلوان,خيمة,فيل,ساحر","7|أشياء نضيعها|مفتاح,جوال,محفظة,نظارة,شنطة,ساعة","7|مشاعر|فرح,حزن,غضب,خوف,حب,خجل","7|ألوان السيارات|أبيض,أسود,فضي,رمادي,أحمر,أزرق"
+];
+N.forEach(function(s){var p=s.split('|'),a=p[2].split(',').map(function(x){var y=x.split('/');return [y[0],y.slice(1)]});Q.push(['أشهر 6 '+p[1],a]);CATS[+p[0]][1].push(Q.length-1)});
+var N2=[
+"0|حيوانات بطيئة|سلحفاة,حلزون,كسلان,ضفدع,دودة,بطريق","0|حيوانات نأكل لحمها|خروف,بقرة,دجاج,ماعز,جمل,سمك","0|حيوانات الليل|بومة,خفاش,ذئب,قط,ثعلب,قنفذ","0|حيوانات لها قرون|خروف,ثور,غزال,وعل,ماعز,وحيد القرن","0|حيوانات تسبح|سمك,بطة,دولفين,تمساح,سلحفاة,ضفدع","0|طيور جارحة|صقر,نسر,عقاب,بومة,حدأة,شاهين","0|طيور مائية|بطة,بجع,بطريق,نورس,إوزة,فلامنجو","0|حيوانات تقفز|كنغر,أرنب,ضفدع,جراد,غزال,قرد","0|حيوانات أبيض وأسود|باندا,بطريق,حمار وحشي,بقرة,ظربان,حوت قاتل","0|حيوانات أفريقيا|أسد,فيل,زرافة,حمار وحشي,فهد,قرد","0|حيوانات نربيها بالبيت|ببغاء,أرنب,سمك,هامستر,سلحفاة,حمام","0|حيوانات تعيش بمجموعات|نمل,نحل,ذئب,أسد,فيل,قرد","0|ديناصورات|تي ركس,تريسيراتوبس,رابتور,ستيجوصور,برونتوصور,سبينوصور","0|حيوانات صغيرة|فأر,نملة,أرنب,عصفور,حلزون,خفاش",
+"1|أشياء بالشتاء|مطر,برد,جاكيت,شاي,نار,ثلج","1|أشياء بالصيف الحار|شمس,حر,مكيف,مسبح,بطيخ,بحر","1|ألوان قوس قزح|أحمر,أخضر,أزرق,أصفر,برتقالي,بنفسجي","1|أشياء بالغابة|شجر,حيوانات,نهر,طيور,ثعبان,ضباب","1|أشياء بالصحراء|رمل,جمل,خيمة,حر,واحة,سراب","1|أشياء بالجزيرة|نخلة,رمل,بحر,سلحفاة,قارب,صدفة","1|حبوب|رز,قمح,شعير,ذرة,عدس,فول","1|أشياء تنبت من الأرض|شجر,عشب,ورد,خضار,نخل,فطر","1|أشياء تتجمد|ماء,ثلج,آيس كريم,عصير,نهر,لحم","1|أشياء تطلع من البحر|سمك,لؤلؤ,ملح,صدف,نفط,جمبري","1|عناصر الطبيعة|ماء,هواء,نار,تراب,نور,رياح","1|أشياء ضرورية للحياة|ماء,هواء,أكل,نوم,شمس,مأوى","1|أشياء بالليل|قمر,نجوم,ظلام,نور,سهر,بومة","1|قارات العالم|آسيا,أفريقيا,أوروبا,أمريكا الشمالية,أمريكا الجنوبية,أستراليا",
+"2|أكلات بالرز|كبسة,برياني,مجبوس,مندي,مظبي,مقلوبة","2|شوربات|عدس,دجاج,خضار,طماطم,فطر,شعير","2|سلطات|فتوش,تبولة,سلطة خضراء,سيزر,جرجير,يوناني","2|مشروبات باردة|عصير,بيبسي,ماء,لبن,موهيتو,شاي مثلج","2|أنواع عصير|برتقال,تفاح,مانجو,ليمون,جزر,فراولة","2|مأكولات بحرية|سمك,جمبري/ربيان,سلطعون,حبار,محار,كالاماري","2|أكلات رمضان|سمبوسة,هريس,تمر,لقيمات,قطايف,شوربة","2|أكلات العيد|كبسة,مشاوي,حلويات,قهوة,تمر,خروف","2|أنواع بيتزا|ببروني,مارجريتا,خضار,أربع أجبان,دجاج,بحرية","2|حلويات خليجية|لقيمات,خبيصة,بثيثة,رنجينة,حلوى,كليجا","2|أشياء بالساندويتش|جبن,خس,طماطم,لحم,دجاج,مايونيز","2|أكلات دليفري|بيتزا,برجر,شاورما,دجاج,كبسة,سوشي","2|فواكه شتوية|برتقال,يوسفي,تفاح,موز,رمان,جوافة",
+"3|منتخبات كأس العالم|البرازيل,الأرجنتين,ألمانيا,فرنسا,إيطاليا,إسبانيا","3|منتخبات عربية|السعودية,مصر,المغرب,الكويت,قطر,تونس","3|لاعبين عرب|صلاح,حكيمي,محرز,سالم الدوسري,زياش,بونو","3|أندية إنجليزية|مانشستر سيتي,ليفربول,أرسنال,تشيلسي,مانشستر يونايتد,توتنهام","3|أندية إسبانية|ريال مدريد,برشلونة,أتلتيكو مدريد,إشبيلية,فالنسيا,بيلباو","3|ألعاب ورق|بلوت,تركس,هاند,كوت,سبيت,بوكر","3|ألعاب جماعية|غميضة,كرة قدم,شد الحبل,كراسي موسيقية,تحدي,مافيا","3|ألعاب لوحية|شطرنج,مونوبولي,دومنة,طاولة,سكرابل,يونو","3|أدوات رياضية|كرة,حذاء,مضرب,حبل,أثقال,دراجة","3|رياضات شتوية|تزلج,هوكي,تزلج على الجليد,سنوبورد,كيرلنج,بوبسليد","3|رياضات تراثية|سباق هجن,صيد,قنص,فروسية,سباق خيل,غوص","3|ألعاب فيديو قديمة|ماريو,باكمان,تتريس,سونيك,زيلدا,دونكي كونج","3|ألعاب سباق|فورزا,نييد فور سبيد,ماريو كارت,جران توريزمو,روكيت ليق,جي تي","3|ماركات رياضية|نايك,أديداس,بوما,ريبوك,نيو بالانس,اندر ارمور","3|فرق كرة سلة|ليكرز,بولز,وريورز,سيلتكس,هيت,نتس",
+"4|لغات برمجة|بايثون,جافا,سي,جافاسكربت,بي اتش بي,سويفت","4|أنظمة تشغيل|ويندوز,اندرويد,آي او اس,ماك,لينكس,كروم او اس","4|متصفحات|كروم,سفاري,فايرفوكس,ايدج,اوبرا,بريف","4|شركات اتصالات|زين,اوريدو,فيفا,stc,موبايلي,اتصالات","4|برامج ذكاء اصطناعي|شات جي بي تي,جيميني,كلود,كوبايلوت,ديب سيك,جروك","4|ماركات سماعات|ايربودز,سوني,بوز,جي بي ال,سامسونج,بيتس","4|ماركات لابتوب|ديل,اتش بي,لينوفو,ماك,ايسر,اسوس","4|مزايا الجوال|كاميرا,بلوتوث,واي فاي,بصمة,تحديد موقع,مصباح","4|أشياء نسويها بالجوال|مكالمة,تصوير,رسائل,ألعاب,تصفح,موسيقى","4|أشياء تشتغل بالريموت|تلفزيون,مكيف,سيارة,دش,مروحة,ضوء","4|أشياء تشتغل ببطارية|ساعة,ريموت,جوال,كشاف,لعبة,آلة حاسبة","4|ماركات كاميرات|كانون,نيكون,سوني,فوجي,جوبرو,لايكا","4|أجهزة لها شاشة|تلفزيون,جوال,لابتوب,ساعة,آيباد,سيارة","4|وسائل دفع|فيزا,ماستر كارد,آبل باي,كي نت,كاش,باي بال","4|تطبيقات توصيل|طلبات,ديليفرو,كريم,جاهز,هنقرستيشن,نعناع",
+"5|أشياء بغرفة الأطفال|ألعاب,سرير,دفتر,خزانة,ستارة,مكتب","5|ملابس نسائية|عباية,فستان,شيلة,بلوزة,تنورة,جلابية","5|أشياء بشنطة اليد|جوال,محفظة,مرايا,عطر,مكياج,مفاتيح","5|أشياء بالجيب|جوال,محفظة,مفاتيح,فلوس,منديل,قلم","5|أشياء بالثلاجة|حليب,بيض,جبن,عصير,خضار,ماء","5|أشياء بالسفرة|رز,لحم,سلطة,ماء,خبز,عصير","5|أشياء بالحديقة|شجر,عشب,ورد,كرسي,أرجوحة,مسبح","5|أشياء بالشاطئ|رمل,شمسية,مايوه,موج,صدف,كرة","5|أشياء بالجامعة|محاضرة,دكتور,مكتبة,امتحان,كفتيريا,طلاب","5|أشياء بالمول|محلات,مطاعم,سينما,مصعد,مواقف,عطور","5|أشياء بالكشتة|خيمة,نار,قهوة,كراسي,مشاوي,فرشة",
+"6|مدن مصرية|القاهرة,الإسكندرية,الجيزة,شرم الشيخ,الأقصر,أسوان","6|مدن إماراتية|دبي,أبوظبي,الشارقة,العين,عجمان,رأس الخيمة","6|مدن أمريكية|نيويورك,لوس أنجلوس,شيكاغو,لاس فيغاس,ميامي,واشنطن","6|مدن تركية|إسطنبول,أنقرة,طرابزون,أنطاليا,بورصة,إزمير","6|مدن أوروبية|باريس,لندن,روما,برشلونة,أمستردام,برلين","6|دول أمريكا الجنوبية|البرازيل,الأرجنتين,تشيلي,كولومبيا,بيرو,فنزويلا","6|دول جبلية|سويسرا,النمسا,نيبال,لبنان,اليابان,النرويج","6|أماكن دينية|مكة,المدينة,القدس,المسجد الأقصى,قبة الصخرة,الأزهر","6|مطارات|دبي,هيثرو,الكويت,الدوحة,إسطنبول,جدة","6|مدن ساحلية|دبي,جدة,الإسكندرية,ميامي,برشلونة,بيروت","6|عواصم خليجية|الرياض,الكويت,الدوحة,المنامة,مسقط,أبوظبي","6|جزر|فيلكا,سقطرى,جربة,فرسان,البحرين,زنجبار","6|أبراج مشهورة|برج خليفة,برج إيفل,برج الكويت,برج المملكة,برج بيزا,برج الساعة","6|أسواق مشهورة|سوق المباركية,سوق واقف,خان الخليلي,سوق الذهب,البازار الكبير,سوق الحميدية",
+"7|أشياء لونها أزرق|سماء,بحر,ماء,جينز,عين,زهرة","7|أشياء لونها أصفر|شمس,موز,ليمون,ذهب,تاكسي,زهرة","7|أشياء لونها أخضر|عشب,شجر,خس,خيار,ضفدع,نعناع","7|أشياء لونها أسود|ليل,فحم,قهوة,غراب,حذاء,عباية","7|أشياء لونها أبيض|ثلج,حليب,قطن,غيم,سكر,ملح","7|أشياء نسويها بالويكند|نوم,طلعات,سفر,مشاهدة,زيارة,كشتة","7|أشياء تسمعها بالسيارة|راديو,أغاني,قرآن,بودكاست,محاضرات,أخبار","7|أشياء تشوفها بالتلفزيون|مسلسلات,أخبار,كرتون,أفلام,مباريات,إعلانات","7|أشياء نشتريها أونلاين|ملابس,جوال,أحذية,عطور,أكل,كتب","7|أشياء نلبسها بالرأس|غترة,قبعة,كاب,شيلة,طاقية,خوذة","7|أشياء نلبسها بالقدم|جزمة,نعال,شراب,سنيكرز,صندل,شبشب","7|أسماء أولاد|محمد,أحمد,عبدالله,علي,يوسف,خالد","7|أسماء بنات|فاطمة,مريم,نورة,سارة,هدى,ريم","7|عملات|دولار,يورو,دينار,ريال,درهم,جنيه","7|وسائل مواصلات|سيارة,طيارة,قطار,باص,دراجة,سفينة"
+];
+N2.forEach(function(s){var p=s.split('|'),a=p[2].split(',').map(function(x){var y=x.split('/');return [y[0],y.slice(1)]});Q.push(['أشهر 6 '+p[1],a]);CATS[+p[0]][1].push(Q.length-1)});
+var L=[],p=0;
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
+function showMenu(){$('game').style.display='none';$('menu').style.display='block';
+  $('menu').innerHTML='<h1>اختر الفئة</h1><div class="menu">'+CATS.map(function(c,k){return '<button onclick="start('+k+')">'+c[0]+'<small>'+c[1].length+' أسئلة</small></button>'}).join('')+'<button class="alt" onclick="start(-1)">🎲 كل الفئات<small>'+Q.length+' سؤال</small></button></div>'}
+var seen;try{seen=JSON.parse(localStorage.getItem('feudSeen')||'[]')}catch(e){seen=[]}
+function mark(){if(seen.indexOf(Q[i][0])<0){seen.push(Q[i][0]);try{localStorage.setItem('feudSeen',JSON.stringify(seen))}catch(e){}}}
+function start(k){var all=k<0?Q.map(function(_,j){return j}):CATS[k][1];var fresh=all.filter(function(j){return seen.indexOf(Q[j][0])<0});
+  if(fresh.length<3){seen=seen.filter(function(t){return !all.some(function(j){return Q[j][0]==t})});fresh=all}
+  L=shuf(fresh).slice(0,10);p=0;i=L[0];$('menu').style.display='none';$('game').style.display='block';render()}
+function nz(s){return s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().replace(/^ال/,'')}
+var i=0,strikes=0,found=[],score=0,over=false;
+var $=function(id){return document.getElementById(id)};
+function render(){
+  var q=Q[i];
+  $('q').textContent=q[0];mark();$('prog').textContent='السؤال '+(p+1)+' / '+L.length;
+  $('g').innerHTML=q[1].map(function(a,k){return '<div class="a" id="a'+k+'"><span class="n">'+(k+1)+'</span><span class="t">؟؟؟</span><span class="p"></span></div>'}).join('');
+  $('xs').innerHTML='<div class="x"></div>'.repeat(6).replace(/<div class="x">/g,'<div class="x">✕');
+  strikes=0;found=[];over=false;$('msg').textContent='';$('in').value='';$('in').disabled=false;$('in').focus();
+  $('next').textContent=p==L.length-1?'الفئات':'السؤال التالي';
 }
-function ytId(u){
-  try{
-    const x=new URL(u);
-    if(x.hostname.includes('youtu.be'))return x.pathname.slice(1);
-    if(x.searchParams.get('v'))return x.searchParams.get('v');
-    const p=x.pathname.split('/').filter(Boolean);
-    if(['shorts','embed','live','v'].includes(p[0]))return p[1];
-  }catch(e){}
-  return null;
+function reveal(k,miss){
+  var el=$('a'+k);el.className='a '+(miss?'miss':'on');
+  el.querySelector('.t').textContent=Q[i][1][k][0];
+  el.querySelector('.p').textContent=(6-k)+' نقاط';
 }
-function platform(u){
-  if(/youtu\.?be/.test(u))return 'yt';
-  if(/tiktok\.com/.test(u))return 'tt';
-  if(/instagram\.com/.test(u))return 'ig';
-  return null;
-}
-function stat(l,v){return `<div class="s"><b>${v}</b><span>${l}</span></div>`}
-function show(html){$('out').innerHTML=`<div class="card">${html}</div>`}
-function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-
-async function yt(u){
-  const key=$('key').value.trim();
-  if(!key)return show('<p class="err">حط مفتاح يوتيوب API أول.</p>');
-  const id=ytId(u);
-  if(!id)return show('<p class="err">ما قدرت أستخرج رقم الفيديو من الرابط.</p>');
-  try{localStorage.setItem('ytkey',key)}catch(e){}
-  const r=await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails&id=${id}&key=${encodeURIComponent(key)}`);
-  const j=await r.json();
-  if(j.error)return show(`<p class="err">${esc(j.error.message)}</p>`);
-  if(!j.items||!j.items.length)return show('<p class="err">الفيديو غير موجود أو خاص.</p>');
-  const v=j.items[0],s=v.snippet,t=v.statistics,th=s.thumbnails.high||s.thumbnails.default;
-  const tags=(s.tags||[]).slice(0,10).map(esc).join('، ')||'-';
-  show(`<img class="thumb" src="${th.url}" alt="">
-  <div class="t">${esc(s.title)}</div>
-  <div class="m">${esc(s.channelTitle)} • ${new Date(s.publishedAt).toLocaleDateString('ar')}</div>
-  <div class="g">
-  ${stat('المشاهدات',nf(t.viewCount||0))}
-  ${stat('الإعجابات',t.likeCount!=null?nf(t.likeCount):'مخفي')}
-  ${stat('التعليقات',t.commentCount!=null?nf(t.commentCount):'مغلقة')}
-  ${stat('المدة',dur(v.contentDetails.duration))}
-  </div>
-  <p class="note">الوسوم: ${tags}</p>`);
-}
-
-function fdur(n){if(n==null)return '-';const m=Math.floor(n/60),x=Math.round(n%60);return m+':'+String(x).padStart(2,'0')}
-function fd(d){return d&&d.length===8?new Date(d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6)).toLocaleDateString('ar'):''}
-function fn(n){return n==null?'-':nf(n)}
-
-async function srv(u){
-  const base=$('srv').value.trim().replace(/\/$/,'');
-  if(!base)return show('<p class="err">حط رابط السيرفر أول (تحت خيار رابط السيرفر).</p>');
-  try{localStorage.setItem('srv',base)}catch(e){}
-  const r=await fetch(base+'/stats?url='+encodeURIComponent(u));
-  const j=await r.json();
-  if(j.error)return show(`<p class="err">${esc(j.error)}</p>`);
-  show(`${j.thumbnail?`<img class="thumb" src="${esc(j.thumbnail)}" alt="">`:''}
-  <div class="t">${esc(j.title)}</div>
-  <div class="m">${esc(j.uploader)} ${fd(j.upload_date)?'• '+fd(j.upload_date):''}</div>
-  <div class="g">
-  ${stat('المشاهدات',fn(j.views))}
-  ${stat('الإعجابات',fn(j.likes))}
-  ${stat('التعليقات',fn(j.comments))}
-  ${stat('المشاركات',fn(j.shares))}
-  ${stat('المدة',fdur(j.duration))}
-  ${stat('المتابعين',fn(j.followers))}
-  </div>`);
-}
-
-$('go').onclick=async()=>{
-  const m=$('url').value.match(/https?:\/\/[^\s]+/);
-  const u=m?m[0].replace(/[)\]}>.,،؛"']+$/,''):'',p=platform(u),b=$('go');
-  if(u)$('url').value=u;
-  if(!p)return show('<p class="err">حط رابط صحيح من يوتيوب أو تيك توك أو إنستقرام.</p>');
-  b.disabled=true;b.textContent='جاري الجلب...';
-  try{
-    if(p==='yt'&&($('key').value.trim()||!$('srv').value.trim()))await yt(u);else await srv(u);
-  }catch(e){show(`<p class="err">${esc(e.message||'صار خطأ')}</p>`)}
-  b.disabled=false;b.textContent='جلب الإحصائيات';
+$('f').onsubmit=function(e){
+  e.preventDefault();if(over)return;
+  var v=nz($('in').value);if(!v)return;
+  var hit=-1;
+  Q[i][1].forEach(function(a,k){
+    var list=[a[0]].concat(a[1]).map(nz);
+    if(list.some(function(w){return w==v||(v.length>=3&&w.length>=3&&(w.indexOf(v)>-1||v.indexOf(w)>-1))}))hit=k;
+  });
+  $('in').value='';
+  if(hit>-1){
+    if(found.indexOf(hit)>-1){$('msg').textContent='قلتها قبل!';return}
+    found.push(hit);reveal(hit);score+=6-hit;$('score').textContent=score;$('msg').textContent='صح! 🎉';
+    if(found.length==6){over=true;$('msg').textContent='كشفت الكل! 🏆'}
+  }else{
+    var x=document.querySelectorAll('.x')[strikes];if(x)x.classList.add('on');
+    strikes++;$('msg').textContent='إجابة غلط ✕';
+    $('g').classList.remove('shake');void $('g').offsetWidth;$('g').classList.add('shake');
+    if(strikes>=6)end();
+  }
 };
-$('url').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+function end(){over=true;$('msg').textContent='خلصت المحاولات!';Q[i][1].forEach(function(a,k){if(found.indexOf(k)<0)reveal(k,true)})}
+$('show').onclick=function(){if(!over)end()};
+$('next').onclick=function(){if(p==L.length-1){showMenu();return}p++;i=L[p];render()};
+$('home').onclick=showMenu;
+showMenu();
+</script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+(function(){
+var JOIN=new URLSearchParams(location.search).get('join');
+if(JOIN)player(JOIN);else host();
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function host(){
+  var G=false,players={},conns=[],lastMsg='';
+  $('f').style.display='none';
+  var box=document.createElement('div');box.id='qrbox';
+  box.innerHTML='<canvas id="qrc" width="170" height="170"></canvas><div><div style="font-size:20px">امسح الباركود وشارك من جوالك</div><div id="stat" style="font-weight:500;margin-top:6px">جاري التجهيز...</div></div>';
+  document.body.insertBefore(box,$('menu'));
+  var lb=document.createElement('div');lb.id='lb';$('game').appendChild(lb);
+  var id='feud'+Math.random().toString(36).slice(2,8);
+  var peer=new Peer(id);
+  peer.on('open',function(){
+    var url=location.href.split('#')[0].split('?')[0]+'?join='+id;
+    var qr=qrcode(0,'M');qr.addData(url);qr.make();
+    var c=$('qrc'),n=qr.getModuleCount(),s=Math.floor(340/(n+2));
+    c.width=c.height=s*(n+2);var x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
+    for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(qr.isDark(r,k))x.fillRect((k+1)*s,(r+1)*s,s,s);
+    stat();
+  });
+  peer.on('error',function(e){$('stat').textContent='مشكلة اتصال: '+e.type});
+  function stat(){var ns=Object.keys(players);$('stat').textContent=ns.length?('اللاعبين: '+ns.join('، ')):'بانتظار اللاعبين...'}
+  function lbr(){lb.innerHTML=Object.keys(players).sort(function(a,b){return players[b]-players[a]}).map(function(n){return '<span>'+esc(n)+': '+players[n]+'</span>'}).join('')}
+  function st(){var q=G?Q[i]:null;return {t:'s',g:G,q:q&&q[0],x:strikes,o:over,m:lastMsg,a:q?q[1].map(function(a,k){return (found.indexOf(k)>-1||over)?a[0]:null}):[],b:players}}
+  function bc(){var d=st();conns.forEach(function(c){try{c.send(d)}catch(e){}});lbr()}
+  function msg(m){lastMsg=m;$('msg').textContent=m}
+  peer.on('connection',function(c){
+    var name=null;
+    c.on('data',function(d){
+      if(!d)return;
+      if(d.t=='hello'){name=String(d.name||'لاعب').slice(0,14);if(!(name in players))players[name]=0;if(conns.indexOf(c)<0)conns.push(c);stat();lbr();c.send(st())}
+      else if(d.t=='ans'&&name){proc(String(d.text||'').slice(0,60),name)}
+    });
+    c.on('close',function(){conns=conns.filter(function(z){return z!==c})});
+  });
+  function proc(text,who){
+    if(!G||over)return;
+    var v=nz(text);if(!v)return;
+    var hit=-1;
+    Q[i][1].forEach(function(a,k){
+      var list=[a[0]].concat(a[1]).map(nz);
+      if(list.some(function(w){return w==v||(v.length>=3&&w.length>=3&&(w.indexOf(v)>-1||v.indexOf(w)>-1))}))hit=k;
+    });
+    if(hit>-1){
+      if(found.indexOf(hit)>-1){msg(who+': انقالت قبل!');bc();return}
+      found.push(hit);reveal(hit);var pts=6-hit;score+=pts;$('score').textContent=score;
+      players[who]=(players[who]||0)+pts;msg(who+' جاوب صح: '+Q[i][1][hit][0]);
+      if(found.length==6){over=true;msg('انكشفت كلها! 🏆')}
+    }else{
+      var xs=document.querySelectorAll('.x')[strikes];if(xs)xs.classList.add('on');
+      strikes++;msg(who+': غلط ✕');
+      $('g').classList.remove('shake');void $('g').offsetWidth;$('g').classList.add('shake');
+      if(strikes>=6)end();
+    }
+    bc();
+  }
+  var _r=render;render=function(){_r();G=true;msg('');bc()};
+  var _m=showMenu;showMenu=function(){_m();G=false;bc()};
+  var _e=end;end=function(){_e();lastMsg=$('msg').textContent;bc()};
+  $('home').onclick=function(){showMenu()};
+}
+function player(id){
+  var nm='';try{nm=localStorage.getItem('feudName')||''}catch(e){}
+  document.body.innerHTML='<div class="top"><span></span><span>MD Feud</span><span id="sc"></span></div><div id="p1" style="max-width:420px;margin:40px auto"><h1>اكتب اسمك</h1><div class="row"><input id="nm" maxlength="14" placeholder="الاسم"><button id="go">دخول</button></div><div id="cs" style="font-weight:800;margin-top:12px"></div></div><div id="p2" style="display:none"><h1 id="pq"></h1><form class="row" id="pf" autocomplete="off"><input id="pi" placeholder="اكتب إجابتك"><button>SEND</button></form><div id="pm" style="min-height:26px;font-weight:800;color:var(--brown)"></div><div class="grid" id="pg"></div><div class="xs" id="px"></div></div>';
+  $('nm').value=nm;var conn=null,myname='';
+  $('go').onclick=function(){var n=$('nm').value.trim();if(!n){$('cs').textContent='اكتب اسمك أول';return}myname=n;try{localStorage.setItem('feudName',n)}catch(e){}connect()};
+  function connect(){
+    $('cs').textContent='جاري الاتصال...';
+    var peer=new Peer();
+    peer.on('open',function(){
+      conn=peer.connect(id,{reliable:true});
+      conn.on('open',function(){conn.send({t:'hello',name:myname});$('p1').style.display='none';$('p2').style.display='block'});
+      conn.on('data',show);
+      conn.on('close',function(){$('pm').textContent='انقطع الاتصال، حدّث الصفحة'});
+    });
+    peer.on('error',function(e){$('cs').textContent='ما قدرت أتصل ('+e.type+') تأكد إن الشاشة فاتحة اللعبة'});
+  }
+  $('pf').onsubmit=function(e){e.preventDefault();var v=$('pi').value.trim();if(!v||!conn)return;conn.send({t:'ans',text:v});$('pi').value=''};
+  function show(d){
+    if(!d||d.t!='s')return;
+    $('sc').textContent='نقاطك: '+(d.b[myname]||0);
+    $('pq').textContent=d.g?d.q:'انتظر المضيف يختار الفئة...';
+    $('pg').innerHTML=(d.g?d.a:[]).map(function(a,k){return '<div class="a'+(a?' on':'')+'"><span class="n">'+(k+1)+'</span><span class="t">'+(a?esc(a):'؟؟؟')+'</span></div>'}).join('');
+    $('px').innerHTML=d.g?[0,1,2,3,4,5].map(function(k){return '<div class="x'+(k<d.x?' on':'')+'">✕</div>'}).join(''):'';
+    $('pm').textContent=d.m||'';
+    $('pi').disabled=!d.g||d.o;
+  }
+}
+})();
 </script>
 </body>
 </html>
