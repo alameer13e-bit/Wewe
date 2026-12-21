@@ -167,19 +167,28 @@ showMenu();
 <script>
 (function(){
 var JOIN=new URLSearchParams(location.search).get('join');
-if(JOIN)player(JOIN);else host();
+if(JOIN)player(JOIN);else home();
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function home(){
+  var top=document.querySelector('.top');
+  top.style.display='none';$('menu').style.display='none';$('game').style.display='none';
+  var h=document.createElement('div');h.id='home';
+  h.innerHTML='<div style="max-width:520px;margin:30px auto"><div style="font-size:54px;font-weight:800;color:var(--brown)">MD Feud</div><div style="font-size:20px;font-weight:800;margin:6px 0 22px">لعبة أشهر ٦ — العبوا مع بعض</div><div class="menu" style="grid-template-columns:1fr"><button id="hh">🎛️ ابدأ لعبة<small>تتحكم فيها من جوالك</small></button><button class="alt" id="ht">📺 شاشة العرض<small>افتحها على الشاشة الكبيرة بالكود</small></button><button class="alt" id="hj">📱 انضم كلاعب<small>بالباركود أو الكود</small></button></div><div id="jn" style="display:none;margin-top:14px"><div class="row"><input id="jc" placeholder="اكتب الكود" maxlength="8"><button id="jg">دخول</button></div></div><div style="text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin-top:22px;font-weight:500;line-height:1.9"><b>كيف تلعب؟</b><br>١. المتحكم يضغط "ابدأ لعبة" من جواله ويختار الفئة ويتحكم بكل شي.<br>٢. على الشاشة الكبيرة اختار "شاشة العرض" وادخل الكود.<br>٣. اللاعبين يمسحون الباركود أو يدخلون الكود، ويكتبون إجاباتهم من جوالاتهم.</div></div>';
+  document.body.appendChild(h);
+  $('hh').onclick=function(){h.remove();top.style.display='';showMenu();host()};
+  var mode='p';$('hj').onclick=function(){mode='p';$('jn').style.display='block';$('jc').focus()};$('ht').onclick=function(){mode='t';$('jn').style.display='block';$('jc').focus()};
+  $('jg').onclick=function(){var c=$('jc').value.trim().toLowerCase();if(!c)return;h.remove();top.style.display='';if(mode=='t')display('feud'+c);else player('feud'+c)};
+}
 function host(){
-  var G=false,players={},conns=[],lastMsg='';
+  var G=false,players={},conns=[],lastMsg='';var code=Math.random().toString(36).slice(2,7),id='feud'+code,joinUrl='';
   $('f').style.display='none';
   var box=document.createElement('div');box.id='qrbox';
-  box.innerHTML='<canvas id="qrc" width="170" height="170"></canvas><div><div style="font-size:20px">امسح الباركود وشارك من جوالك</div><div id="stat" style="font-weight:500;margin-top:6px">جاري التجهيز...</div></div>';
+  box.innerHTML='<canvas id="qrc" width="170" height="170"></canvas><div><div style="font-size:20px">امسح الباركود وشارك من جوالك</div><div style="margin-top:4px">أو ادخل الكود: <b style="font-size:22px;letter-spacing:2px">'+code+'</b></div><div id="stat" style="font-weight:500;margin-top:6px">جاري التجهيز...</div></div>';
   document.body.insertBefore(box,$('menu'));
   var lb=document.createElement('div');lb.id='lb';$('game').appendChild(lb);
-  var id='feud'+Math.random().toString(36).slice(2,8);
   var peer=new Peer(id);
   peer.on('open',function(){
-    var url=location.href.split('#')[0].split('?')[0]+'?join='+id;
+    var url=joinUrl=location.href.split('#')[0].split('?')[0]+'?join='+id;
     var qr=qrcode(0,'M');qr.addData(url);qr.make();
     var c=$('qrc'),n=qr.getModuleCount(),s=Math.floor(340/(n+2));
     c.width=c.height=s*(n+2);var x=c.getContext('2d');
@@ -190,7 +199,7 @@ function host(){
   peer.on('error',function(e){$('stat').textContent='مشكلة اتصال: '+e.type});
   function stat(){var ns=Object.keys(players);$('stat').textContent=ns.length?('اللاعبين: '+ns.join('، ')):'بانتظار اللاعبين...'}
   function lbr(){lb.innerHTML=Object.keys(players).sort(function(a,b){return players[b]-players[a]}).map(function(n){return '<span>'+esc(n)+': '+players[n]+'</span>'}).join('')}
-  function st(){var q=G?Q[i]:null;return {t:'s',g:G,q:q&&q[0],x:strikes,o:over,m:lastMsg,a:q?q[1].map(function(a,k){return (found.indexOf(k)>-1||over)?a[0]:null}):[],b:players}}
+  function st(){var q=G?Q[i]:null;return {t:'s',c:code,u:joinUrl,g:G,q:q&&q[0],x:strikes,o:over,m:lastMsg,a:q?q[1].map(function(a,k){return (found.indexOf(k)>-1||over)?a[0]:null}):[],b:players}}
   function bc(){var d=st();conns.forEach(function(c){try{c.send(d)}catch(e){}});lbr()}
   function msg(m){lastMsg=m;$('msg').textContent=m}
   peer.on('connection',function(c){
@@ -198,6 +207,7 @@ function host(){
     c.on('data',function(d){
       if(!d)return;
       if(d.t=='hello'){name=String(d.name||'لاعب').slice(0,14);if(!(name in players))players[name]=0;if(conns.indexOf(c)<0)conns.push(c);stat();lbr();c.send(st())}
+      else if(d.t=='tv'){if(conns.indexOf(c)<0)conns.push(c);c.send(st())}
       else if(d.t=='ans'&&name){proc(String(d.text||'').slice(0,60),name)}
     });
     c.on('close',function(){conns=conns.filter(function(z){return z!==c})});
@@ -227,6 +237,22 @@ function host(){
   var _m=showMenu;showMenu=function(){_m();G=false;bc()};
   var _e=end;end=function(){_e();lastMsg=$('msg').textContent;bc()};
   $('home').onclick=function(){showMenu()};
+}
+function drawQR(c,url){var qr=qrcode(0,'M');qr.addData(url);qr.make();var n=qr.getModuleCount(),s=Math.floor(340/(n+2));c.width=c.height=s*(n+2);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(qr.isDark(r,k))x.fillRect((k+1)*s,(r+1)*s,s,s)}
+function display(id){
+  document.body.innerHTML='<style>#tg .a{font-size:26px;min-height:72px}</style><div class="top"><span></span><span>MD Feud</span><span></span></div><div id="qrbox"><canvas id="tq" width="170" height="170"></canvas><div><div style="font-size:20px">امسح الباركود وشارك من جوالك</div><div style="margin-top:4px">أو ادخل الكود: <b id="tk" style="font-size:22px;letter-spacing:2px"></b></div></div></div><h1 id="tqq" style="font-size:34px"></h1><div class="grid" id="tg"></div><div class="xs" id="tx"></div><div id="tm" style="min-height:30px;font-size:22px;font-weight:800;color:var(--brown)">جاري الاتصال...</div><div id="lb"></div>';
+  var drawn=false,peer=new Peer();
+  peer.on('open',function(){var c=peer.connect(id,{reliable:true});c.on('open',function(){c.send({t:'tv'})});c.on('data',show);c.on('close',function(){$('tm').textContent='انقطع الاتصال، حدّث الصفحة'})});
+  peer.on('error',function(e){$('tm').textContent='ما قدرت أتصل ('+e.type+') تأكد من الكود'});
+  function show(d){
+    if(!d||d.t!='s')return;
+    if(!drawn&&d.u){drawQR($('tq'),d.u);$('tk').textContent=d.c;drawn=true}
+    $('tqq').textContent=d.g?d.q:'بانتظار المتحكم يختار الفئة...';
+    $('tg').innerHTML=(d.g?d.a:[]).map(function(a,k){return '<div class="a'+(a?' on':'')+'"><span class="n">'+(k+1)+'</span><span class="t">'+(a?esc(a):'؟؟؟')+'</span></div>'}).join('');
+    $('tx').innerHTML=d.g?[0,1,2,3,4,5].map(function(k){return '<div class="x'+(k<d.x?' on':'')+'">✕</div>'}).join(''):'';
+    $('tm').textContent=d.m||'';
+    $('lb').innerHTML=Object.keys(d.b).sort(function(a,b){return d.b[b]-d.b[a]}).map(function(n){return '<span>'+esc(n)+': '+d.b[n]+'</span>'}).join('');
+  }
 }
 function player(id){
   var nm='';try{nm=localStorage.getItem('feudName')||''}catch(e){}
